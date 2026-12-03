@@ -1,0 +1,8 @@
+{
+    "name": "Naim",
+    "age": 25,
+    "skills": [
+        "Python",
+        "FastAPI"
+    ]
+}
