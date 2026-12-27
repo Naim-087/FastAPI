@@ -38,3 +38,48 @@ def home():
 # Serialization: Converts the Python dict into a valid JSON response body.
 # Response Headers: Automatically attaches Content-Type: application/json and Content-Length headers.
 # Status Code: Automatically sets the HTTP status code to 200 OK.
+
+
+
+
+
+#Implement POST endpoint
+
+
+
+from fastapi import status
+from app.schemas import TaskCreator, TaskResponse
+
+
+#Temporary  database
+tasks = []
+
+#POST -Create  a new task
+
+@app.post("/tasks", response_model=TaskResponse, status_code=status.HTTP_201_CREATED)
+
+# "@app.post(""/tasks"")"	Defines a POST endpoint
+# response_model=TaskResponse	Defines the response structure
+# status_code=201	Returns HTTP 201 Created
+
+
+def create_task(task : TaskCreator):
+    new_id = len(tasks) + 1                 # Generate a new task ID
+
+    new_task = {                            # create the tasks
+        "id": new_id,
+        "title": task.title,
+        "description": task.description,
+        "completed": task.completed
+    }
+
+    tasks.append(new_task)                  # Store the task
+    return new_task
+
+
+
+
+
+
+
+
