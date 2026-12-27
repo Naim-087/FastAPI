@@ -18,5 +18,10 @@ class TaskResponse(BaseModel):
     completed : bool
 
 
+#Schema for updating an existing task
 
+class TaskUpdate(BaseModel):
+    title : str
+    description : str
+    completed : bool
     

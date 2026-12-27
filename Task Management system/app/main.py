@@ -48,11 +48,44 @@ def home():
 
 
 from fastapi import status, HTTPException
-from app.schemas import TaskCreator, TaskResponse
+from app.schemas import TaskCreator, TaskResponse, TaskUpdate
+
 
 
 #Temporary  database
-tasks = []
+tasks = [
+    {
+        "id": 1,
+        "title": "Learn Python",
+        "description": "Practice Python basics",
+        "completed": False
+    },
+    {
+        "id": 2,
+        "title": "Learn FastAPI",
+        "description": "Understand FastAPI",
+        "completed": False
+    },
+    {
+        "id": 3,
+        "title": "Build API",
+        "description": "Create a REST API",
+        "completed": True
+    },
+    {
+        "id": 4,
+        "title": "Learn SQL",
+        "description": "Practice SQL queries",
+        "completed": False
+    },
+    {
+        "id": 5,
+        "title": "Test API",
+        "description": "Test API endpoints",
+        "completed": True
+    }
+]
+
 
 #POST -Create  a new task
 
@@ -90,15 +123,42 @@ def get_all_task():
 
 # Retriving a single task
 
-@app.get("/task/{task_id}", response_model= TaskResponse)
+@app.get("/tasks/{task_id}", response_model= TaskResponse)
 def get_task(task_id : int):
 
     for task in tasks:
         if task["id"] == task_id : 
             return task
 
-    raise HTTPException( status_code = 404 , detail = ' Task not found')
+    raise HTTPException( status_code = 404 , detail = 'Task not found')
 
 
+
+
+
+
+
+
+
+#Implement PUT endpoints
+# PUT - Update an existing task
+
+@app.put("/tasks/{task_id}", response_model=TaskResponse)
+def update_task(task_id: int, updated_task: TaskUpdate):
+
+    for task in tasks:
+
+        if task["id"] == task_id:
+
+            task["title"] = updated_task.title
+            task["description"] = updated_task.description
+            task["completed"] = updated_task.completed
+
+            return task
+
+    raise HTTPException(
+        status_code=404,
+        detail="Task not found"
+    )
 
 
