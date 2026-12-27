@@ -47,7 +47,7 @@ def home():
 
 
 
-from fastapi import status
+from fastapi import status, HTTPException
 from app.schemas import TaskCreator, TaskResponse
 
 
@@ -79,6 +79,25 @@ def create_task(task : TaskCreator):
 
 
 
+#Implement GET endpoints
+
+#Get - retrive all tasks
+
+@app.get("/tasks", response_model=list[TaskResponse])
+def get_all_task():
+    return tasks
+
+
+# Retriving a single task
+
+@app.get("/task/{task_id}", response_model= TaskResponse)
+def get_task(task_id : int):
+
+    for task in tasks:
+        if task["id"] == task_id : 
+            return task
+
+    raise HTTPException( status_code = 404 , detail = ' Task not found')
 
 
 
