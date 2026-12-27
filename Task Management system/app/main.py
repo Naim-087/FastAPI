@@ -1,0 +1,40 @@
+#Imports the FastAPI class from the fastapi library.
+
+from fastapi import FastAPI
+
+# app = FastAPI()
+# What it does: Creates an instance (an actual working object) of the FastAPI class and names it app.
+# The concept: This app object is the central hub of your entire API. When you run your server (using a tool like uvicorn), 
+# the server points directly to this app object to hand off incoming HTTP requests
+
+app = FastAPI()
+
+# @app.get("/")
+# What it does: A Python decorator (FastAPI calls this a path operation decorator). 
+# It attaches the function below it to a specific HTTP route.
+# The concept: This directly maps to your HTTP theory:
+# .get specifies the HTTP Method (GET, used for reading/retrieving data). 
+# You could also use .post, .put, .patch, or .delete.
+# "/" specifies the URL Path (the root endpoint, e.g., [http://127.0.0.1:8000/](http://127.0.0.1:8000/)).
+# Combined, it tells FastAPI: "Whenever a client sends an HTTP GET request to /, execute the function directly underneath this line."
+
+
+@app.get("/") #Fast api uses decorator / routes
+
+def home():
+    return { " message " : "Welcome to Task Management API "}
+
+
+# 4. def home():
+# What it does: Defines a standard Python function (FastAPI calls this a path operation function).
+# The concept: This is your request handler. Whenever the route above is triggered, FastAPI runs this function. The function name (home) doesn't affect the URL—it's just for you and the auto-generated documentation. 
+# (Note: You can also write async def home(): when you start doing non-blocking work like database calls).
+
+
+# 5. return {"message": "Welcome to Task Management API"}
+
+# What it does: Returns a standard Python dictionary (dict).
+# The concept: FastAPI handles the HTTP response heavy lifting for you automatically:
+# Serialization: Converts the Python dict into a valid JSON response body.
+# Response Headers: Automatically attaches Content-Type: application/json and Content-Length headers.
+# Status Code: Automatically sets the HTTP status code to 200 OK.
